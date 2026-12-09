@@ -221,6 +221,7 @@ jobs:
           COLLECTION_KEY: ${{ matrix.collection.collection }}
           COLLECTION_STRING: ${{ matrix.collection.collection || matrix.collection }}
           VERSION: ${{ matrix.collection.version }}
+          BOLT_GEM: 'true'
         run: |
           if [[ "$VERSION" ]] ; then
             export PUPPET_VERSION="$VERSION"
@@ -228,6 +229,8 @@ jobs:
           else
             bundle exec rake "litmus:install_agent[$COLLECTION_STRING]"
           fi
+          PUPPET_INSTALLED_VERSION=$(bundle exec bolt command run 'puppet --version' --targets all --inventoryfile spec/fixtures/litmus_inventory.yaml | grep -oE '[0-9]+\.[0-9]+\.[0-9]+' | head -1)
+          echo "Puppet version installed: $PUPPET_INSTALLED_VERSION"
 
       - name: "Install module"
         run: |
