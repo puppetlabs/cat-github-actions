@@ -229,8 +229,8 @@ jobs:
           else
             bundle exec rake "litmus:install_agent[$COLLECTION_STRING]"
           fi
-          echo "Puppet version installed:"
-          bundle exec bolt command run 'puppet --version' --targets all --inventoryfile spec/fixtures/litmus_inventory.yaml
+          PUPPET_INSTALLED_VERSION=$(bundle exec bolt command run 'puppet --version' --targets all --inventoryfile spec/fixtures/litmus_inventory.yaml | grep -oE '[0-9]+\.[0-9]+\.[0-9]+' | head -1)
+          echo "Puppet version installed: $PUPPET_INSTALLED_VERSION"
 
       - name: "Install module"
         run: |
