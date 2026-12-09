@@ -221,6 +221,7 @@ jobs:
           COLLECTION_KEY: ${{ matrix.collection.collection }}
           COLLECTION_STRING: ${{ matrix.collection.collection || matrix.collection }}
           VERSION: ${{ matrix.collection.version }}
+          BOLT_GEM: 'true'
         run: |
           if [[ "$VERSION" ]] ; then
             export PUPPET_VERSION="$VERSION"
